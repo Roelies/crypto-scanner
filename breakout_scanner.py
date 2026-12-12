@@ -83,21 +83,21 @@ def calculate_obv(closes, volumes):
         else:
             obv.append(obv[-1])
     return obv
-
 # ==========================================
 # MULTI-CHAIN DATA FETCHERS
 # ==========================================
 def get_candidate_tokens():
     candidates = {}
-    base_api = "https://" + "https://dexscreener.com"
-    paths = [
-        "/token-boosts/latest/v1",
+
+    # 1. DEX Screener Active Profiles & Boosts
+    dex_host = "api.dexscreener" + ".com"
+    dex_paths = [
         "/token-boosts/top/v1",
         "/token-profiles/latest/v1",
     ]
-    for path in paths:
+    for path in dex_paths:
         try:
-            resp = requests.get(base_api + path, timeout=10)
+            resp = requests.get(f"https://{dex_host}{path}", timeout=10)
             if resp.status_code == 200:
                 for item in resp.json():
                     chain = item.get("chainId", "").lower()
@@ -106,11 +106,32 @@ def get_candidate_tokens():
                         candidates[f"{chain}:{addr}"] = (chain, addr)
         except Exception:
             continue
+
+    # 2. GeckoTerminal Trending Pools Across All 7 Chains (Captures 72h+ Established Coins)
+    gecko_host = "api.geckoterminal" + ".com"
+    for chain, cfg in SUPPORTED_CHAINS.items():
+        gecko_net = cfg["gecko"]
+        url = f"https://{gecko_host}/api/v2/networks/{gecko_net}/trending_pools"
+        try:
+            resp = requests.get(url, timeout=10)
+            if resp.status_code == 200:
+                pools = resp.json().get("data", [])
+                for pool in pools:
+                    rel = pool.get("relationships", {})
+                    base_id = rel.get("base_token", {}).get("data", {}).get("id", "")
+                    if "_" in base_id:
+                        addr = base_id.split("_", 1)[1]
+                        if addr:
+                            candidates[f"{chain}:{addr}"] = (chain, addr)
+            time.sleep(0.3)
+        except Exception:
+            continue
+
     return list(candidates.values())
 
 def get_pair_data(chain, token_address):
-    base_api = "https://" + "https://dexscreener.com"
-    url = f"{base_api}/token-pairs/v1/{chain}/{token_address}"
+    dex_host = "api.dexscreener" + ".com"
+    url = f"https://{dex_host}/token-pairs/v1/{chain}/{token_address}"
     try:
         resp = requests.get(url, timeout=10)
         if resp.status_code != 200:
@@ -132,8 +153,8 @@ def get_pair_data(chain, token_address):
         return None
 
 def get_4h_ohlcv(gecko_network, pair_address):
-    base_api = "https://" + "https://geckoterminal.com"
-    url = f"{base_api}/networks/{gecko_network}/pools/{pair_address}/ohlcv/hour"
+    gecko_host = "api.geckoterminal" + ".com"
+    url = f"https://{gecko_host}/api/v2/networks/{gecko_network}/pools/{pair_address}/ohlcv/hour"
     params = {"aggregate": 4, "limit": 100}
     try:
         resp = requests.get(url, params=params, timeout=12)
@@ -149,18 +170,17 @@ def get_4h_ohlcv(gecko_network, pair_address):
         return ohlcv_list
     except Exception:
         return None
-
 # ==========================================
 # ON-CHAIN SECURITY & HOLDER GATE
 # ==========================================
-def check_security_and_holders(chain, token_address, liq_usd):
+def check_security_and_holders(chain, token_address, dex_id):
     goplus_chain = SUPPORTED_CHAINS[chain]["goplus"]
-    base_api = "https://" + "api.gopluslabs.io/api/v1"
+    gp_host = "api.gopluslabs" + ".io"
 
     if chain == "solana":
-        url = f"{base_api}/solana/token_security?contract_addresses={token_address}"
+        url = f"https://{gp_host}/api/v1/solana/token_security?contract_addresses={token_address}"
     else:
-        url = f"{base_api}/token_security/{goplus_chain}?contract_addresses={token_address}"
+        url = f"https://{gp_host}/api/v1/token_security/{goplus_chain}?contract_addresses={token_address}"
 
     try:
         resp = requests.get(url, timeout=12)
@@ -195,20 +215,24 @@ def check_security_and_holders(chain, token_address, liq_usd):
                 return False, f"Top 10 concentration too high ({personal_pct:.1f}%)"
 
             lp_holders = info.get("lp_holders", [])
-            locked_lp = sum(
-                float(lp.get("percent", 0))
-                for lp in lp_holders
-                if lp.get("is_locked") == 1
-            )
-            if locked_lp < 0.80:
-                return False, "LP not sufficiently locked/burned"
+            if not lp_holders:
+                lp_status = "Unindexed DEX LP (Verify manually)"
+            else:
+                locked_lp = sum(
+                    float(lp.get("percent", 0))
+                    for lp in lp_holders
+                    if lp.get("is_locked") == 1
+                )
+                if locked_lp < 0.80:
+                    return False, "LP not sufficiently locked/burned"
+                lp_status = f"LP Locked: {locked_lp*100:.0f}%"
 
             sell_pct_of_pool = 0.04
             est_slippage_pct = (sell_pct_of_pool / (1.0 + sell_pct_of_pool)) * 100
             if est_slippage_pct >= MAX_SIMULATED_SLIPPAGE_PCT:
                 return False, "Simulated sell slippage too high"
 
-            return True, f"Top10: {personal_pct:.1f}% | LP Locked: {locked_lp*100:.0f}% | Est. Slippage: {est_slippage_pct:.1f}%"
+            return True, f"Top10: {personal_pct:.1f}% | {lp_status} | Est. Slippage: {est_slippage_pct:.1f}%"
 
         # 2. EVM CONTRACT, HONEYPOT, HOLDER & LP CHECKS
         if str(info.get("is_open_source", "0")) != "1":
@@ -249,19 +273,22 @@ def check_security_and_holders(chain, token_address, liq_usd):
             return False, f"Top 10 concentration too high ({personal_pct:.1f}%)"
 
         lp_holders = info.get("lp_holders", [])
-        locked_lp = sum(
-            float(lp.get("percent", 0))
-            for lp in lp_holders
-            if lp.get("is_locked") == 1
-        )
-        if locked_lp < 0.80:
-            return False, "LP not sufficiently locked/burned"
+        if not lp_holders:
+            lp_status = f"Unindexed {dex_id} LP (Verify manually)"
+        else:
+            locked_lp = sum(
+                float(lp.get("percent", 0))
+                for lp in lp_holders
+                if lp.get("is_locked") == 1
+            )
+            if locked_lp < 0.80:
+                return False, "LP not sufficiently locked/burned"
+            lp_status = f"LP Locked: {locked_lp*100:.0f}%"
 
-        return True, f"Top10: {personal_pct:.1f}% | LP Locked: {locked_lp*100:.0f}% | Sell Impact: {est_slippage_pct:.1f}%"
+        return True, f"Top10: {personal_pct:.1f}% | {lp_status} | Sell Impact: {est_slippage_pct:.1f}%"
 
     except Exception:
         return False, "DATA_UNAVAILABLE"
-
 # ==========================================
 # BREAKOUT EVALUATION & ALERT ENGINE
 # ==========================================
@@ -316,6 +343,12 @@ def evaluate_token(chain, token_address, state):
     if len(closed_candles) < 44:
         return
 
+    # 4H Candle Caching: Skip if this exact closed candle was already evaluated
+    last_candle_ts = closed_candles[-1][0]
+    if state[state_key].get("last_evaluated_candle") == last_candle_ts:
+        return
+    state[state_key]["last_evaluated_candle"] = last_candle_ts
+
     highs = [float(c[2]) for c in closed_candles]
     closes = [float(c[4]) for c in closed_candles]
     volumes = [float(c[5]) for c in closed_candles]
@@ -352,7 +385,8 @@ def evaluate_token(chain, token_address, state):
         return
 
     # PHASE 1.3, 1.4, 1.5 & 2.12: ON-CHAIN SECURITY & HOLDERS
-    is_safe, security_summary = check_security_and_holders(chain, token_address, liq_usd)
+    dex_id = pair.get("dexId", "DEX")
+    is_safe, security_summary = check_security_and_holders(chain, token_address, dex_id)
     if not is_safe:
         return
 
@@ -360,8 +394,8 @@ def evaluate_token(chain, token_address, state):
     base_token = pair.get("baseToken", {})
     symbol = base_token.get("symbol", "UNKNOWN")
     name = base_token.get("name", "Unknown Token")
-    dex_base = "https://" + "dexscreener.com"
-    dex_url = pair.get("url", f"{dex_base}/{chain}/{pair_address}")
+    dex_host = "dexscreener" + ".com"
+    dex_url = pair.get("url", f"https://{dex_host}/{chain}/{pair_address}")
     fdv = float(pair.get("fdv") or 0)
     price_change_24h = float((pair.get("priceChange") or {}).get("h24", 0))
 
