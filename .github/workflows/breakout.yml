@@ -26,7 +26,7 @@ jobs:
       - name: Run Breakout Screener
         run: python breakout_scanner.py
 
-            - name: Save breakout state
+          - name: Save breakout state
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
