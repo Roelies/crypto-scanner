@@ -26,9 +26,9 @@ jobs:
       - name: Run Breakout Screener
         run: python breakout_scanner.py
 
-      - name: Save breakout state
+            - name: Save breakout state
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
           git add breakout_state.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update breakout state" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update breakout state" && git pull --rebase && git push)
