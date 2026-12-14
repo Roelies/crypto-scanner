@@ -1,0 +1,49 @@
+{
+  "last_top10": [
+    "BTC",
+    "HYPE",
+    "ETH",
+    "SOL",
+    "LINK",
+    "SUI",
+    "AVAX",
+    "NEAR",
+    "ZEC",
+    "ARB"
+  ],
+  "last_run": "2026-12-14T15:00:47.231396+00:00",
+  "history": [
+    {
+      "ts": "2026-12-14T15:00:47.231396+00:00",
+      "top10": [
+        "BTC",
+        "HYPE",
+        "ETH",
+        "SOL",
+        "LINK",
+        "SUI",
+        "AVAX",
+        "NEAR",
+        "ZEC",
+        "ARB"
+      ],
+      "change": {
+        "changed": true,
+        "entered": [
+          "BTC",
+          "HYPE",
+          "ETH",
+          "SOL",
+          "LINK",
+          "SUI",
+          "AVAX",
+          "NEAR",
+          "ZEC",
+          "ARB"
+        ],
+        "exited": [],
+        "reordered": false
+      }
+    }
+  ]
+}
