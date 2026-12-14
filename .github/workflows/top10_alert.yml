@@ -1,0 +1,36 @@
+name: Top 10 Crypto Conviction Alert
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-top10:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run Top 10 Conviction Alert
+        run: python top10_alert.py
+
+      - name: Save updated state
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git pull --rebase
+          git add top10_state.json
+          git diff --staged --quiet || git commit -m "Update top10_state.json"
+          git push
