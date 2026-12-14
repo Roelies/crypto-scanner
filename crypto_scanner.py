@@ -13,7 +13,6 @@ NTFY_BASE = "https://ntfy.sh"
 DEX_API = "https://dexscreener.com"
 RUG_API = "https://rugcheck.xyz"
 GP_API = "https://gopluslabs.io"
-
 EVM_CHAINS = {"ethereum": "1", "bsc": "56", "polygon": "137", "base": "8453"}
 SUPPORTED_CHAINS = {"solana", "ethereum", "bsc", "polygon", "base"}
 BURN_ADDRESSES = {
