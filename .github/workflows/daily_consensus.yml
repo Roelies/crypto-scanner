@@ -2,12 +2,17 @@ name: Daily Crypto Consensus Signal
 
 on:
   schedule:
-    - cron: '0 12 * * *'
+    # Runs every day at 08:00 UTC (10:00 AM SAST)
+    - cron: '0 8 * * *'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   run-consensus:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,9 +23,22 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests
+        run: |
+          pip install requests
 
       - name: Run Consensus Signal
         env:
-          NTFY_TOPIC: gordo-consensus-signal-8845
-        run: python crypto_consensus_signal.py
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: |
+          python crypto_consensus_signal.py
+
+      - name: Commit 7-day consensus history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add consensus_history.json
+          git diff --staged --quiet || git commit -m "Update 7-day consensus history"
+          git pull --rebase
+          git push
