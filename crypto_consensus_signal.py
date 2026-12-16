@@ -13,7 +13,7 @@ from collections import defaultdict
 import requests
 
 # ============ CONFIG ============
-NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "gordo-consensus-signal-8845")
+NTFY_TOPIC = (os.environ.get("NTFY_TOPIC") or "gordo-consensus-signal-8845").strip()
 REDDIT_CLIENT_ID = os.environ.get("REDDIT_CLIENT_ID", "")
 REDDIT_CLIENT_SECRET = os.environ.get("REDDIT_CLIENT_SECRET", "")
 REDDIT_USER_AGENT = "crypto-signal-bot/4.1"
@@ -22,9 +22,10 @@ ROLLING_DAYS = 7
 
 COINGECKO_BASE = "https://" + "https://coingecko.com" + "/api/v3"
 TG_BASE = "https://" + "t.me" + "/s/"
-REDDIT_TOKEN_URL = "https://" + "www.reddit.com" + "/api/v1/access_token"
+REDDIT_TOKEN_URL = "https://" + "https://reddit.com" + "/api/v1/access_token"
 REDDIT_API_BASE = "https://" + "https://reddit.com" + "/r/"
 NTFY_BASE = "https://" + "ntfy.sh" + "/"
+
 
 
 TELEGRAM_CHANNELS = [
