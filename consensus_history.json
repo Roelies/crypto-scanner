@@ -1,1 +1,34 @@
-{}
+{
+  "2026-12-16": {
+    "AAVE": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "BTC": {
+      "avg_sentiment": 0.05,
+      "mentions": 60,
+      "score": 93.24,
+      "source_count": 8
+    },
+    "ETH": {
+      "avg_sentiment": 0.167,
+      "mentions": 12,
+      "score": 20.72,
+      "source_count": 6
+    },
+    "NEAR": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "XRP": {
+      "avg_sentiment": -0.5,
+      "mentions": 2,
+      "score": 1.08,
+      "source_count": 1
+    }
+  }
+}
