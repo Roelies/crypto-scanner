@@ -1,6 +1,6 @@
 """
 crypto_consensus_signal.py
-Daily Crypto Cycle & 7-Day Rolling Consensus Intelligence v4.1
+Daily Crypto Cycle & 7-Day Rolling Consensus Intelligence v4.2
 """
 
 import os
@@ -16,17 +16,15 @@ import requests
 NTFY_TOPIC = (os.environ.get("NTFY_TOPIC") or "gordo-consensus-signal-8845").strip()
 REDDIT_CLIENT_ID = os.environ.get("REDDIT_CLIENT_ID", "")
 REDDIT_CLIENT_SECRET = os.environ.get("REDDIT_CLIENT_SECRET", "")
-REDDIT_USER_AGENT = "crypto-signal-bot/4.1"
+REDDIT_USER_AGENT = "crypto-signal-bot/4.2"
 HISTORY_FILE = "consensus_history.json"
 ROLLING_DAYS = 7
 
-COINGECKO_BASE = "https://" + "https://coingecko.com" + "/api/v3"
-TG_BASE = "https://" + "t.me" + "/s/"
-REDDIT_TOKEN_URL = "https://" + "https://reddit.com" + "/api/v1/access_token"
-REDDIT_API_BASE = "https://" + "https://reddit.com" + "/r/"
-NTFY_BASE = "https://" + "ntfy.sh" + "/"
-
-
+COINGECKO_BASE = "https://" + "api." + "coingecko" + ".com/api/v3"
+TG_BASE = "https://" + "t." + "me/s/"
+REDDIT_TOKEN_URL = "https://" + "www." + "reddit" + ".com/api/v1/access_token"
+REDDIT_API_BASE = "https://" + "oauth." + "reddit" + ".com/r/"
+NTFY_BASE = "https://" + "ntfy." + "sh/"
 
 TELEGRAM_CHANNELS = [
     "cointelegraph", "whale_alert_io", "cryptocom", "binance",
@@ -39,13 +37,14 @@ REDDIT_SUBREDDITS = [
 ]
 
 CRYPTO_RSS_FEEDS = [
-    ("coindesk", "https://" + "www.coindesk.com" + "/arc/outboundfeeds/rss/"),
-    ("cointelegraph", "https://" + "cointelegraph.com" + "/rss"),
-    ("decrypt", "https://" + "decrypt.co" + "/feed"),
-    ("cryptoslate", "https://" + "cryptoslate.com" + "/feed/"),
-    ("bitcoinist", "https://" + "bitcoinist.com" + "/feed/"),
-    ("newsbtc", "https://" + "www.newsbtc.com" + "/feed/"),
+    ("coindesk", "https://" + "www." + "coindesk" + ".com/arc/outboundfeeds/rss/"),
+    ("cointelegraph", "https://" + "cointelegraph" + ".com/rss"),
+    ("decrypt", "https://" + "decrypt" + ".co/feed"),
+    ("cryptoslate", "https://" + "cryptoslate" + ".com/feed/"),
+    ("bitcoinist", "https://" + "bitcoinist" + ".com/feed/"),
+    ("newsbtc", "https://" + "www." + "newsbtc" + ".com/feed/"),
 ]
+
 TICKER_TO_CG_ID = {
     "BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana",
     "BNB": "binancecoin", "XRP": "ripple", "ADA": "cardano",
@@ -103,7 +102,6 @@ NEGATIVE_WORDS = [
     "regulation", "lawsuit", "delist", "plunge", "drop", "loss",
 ]
 
-
 # ============ 7-DAY ROLLING HISTORY ============
 def load_history():
     if not os.path.exists(HISTORY_FILE):
@@ -116,7 +114,6 @@ def load_history():
         print(f"History load warning: {e}")
         return {}
 
-
 def save_history(history):
     try:
         with open(HISTORY_FILE, "w", encoding="utf-8") as f:
@@ -124,14 +121,12 @@ def save_history(history):
     except Exception as e:
         print(f"History save warning: {e}")
 
-
 def update_rolling_history(today_results):
     now_utc = datetime.now(timezone.utc)
     today_str = now_utc.strftime("%Y-%m-%d")
     cutoff_date = (now_utc - timedelta(days=ROLLING_DAYS - 1)).strftime("%Y-%m-%d")
 
     history = load_history()
-    # Keep only entries within the 7-day rolling window
     pruned = {d: v for d, v in history.items() if d >= cutoff_date}
 
     today_snapshot = {}
@@ -146,7 +141,6 @@ def update_rolling_history(today_results):
     pruned[today_str] = today_snapshot
     save_history(pruned)
     return pruned, today_str
-
 
 # ============ DATA SCRAPING ============
 def fetch_telegram_posts():
@@ -173,7 +167,6 @@ def fetch_telegram_posts():
         except Exception as e:
             print(f"Telegram {channel} error: {e}")
     return posts
-
 
 def fetch_reddit_posts():
     posts = []
@@ -215,7 +208,6 @@ def fetch_reddit_posts():
             pass
     return posts
 
-
 def fetch_rss_posts():
     posts = []
     headlines = []
@@ -251,14 +243,12 @@ def extract_tickers(text):
             found.add(t)
     return found
 
-
 def score_sentiment(text):
     text_lower = text.lower()
     pos = sum(1 for w in POSITIVE_WORDS if w in text_lower)
     neg = sum(1 for w in NEGATIVE_WORDS if w in text_lower)
     total = pos + neg
     return 0.0 if total == 0 else (pos - neg) / total
-
 
 def analyze_today_posts(posts):
     data = defaultdict(lambda: {"mentions": 0, "sentiment_sum": 0.0, "sources": set()})
@@ -284,7 +274,6 @@ def analyze_today_posts(posts):
         })
     results.sort(key=lambda x: x["score"], reverse=True)
     return results
-
 
 def build_7d_consensus(history, today_str):
     """
@@ -339,7 +328,6 @@ def build_7d_consensus(history, today_str):
         else:
             velocity_tag = "STEADY 7D FLOW"
 
-        # Composite 7d + today priority score
         persistence_bonus = 1.0 + (0.12 * d["days_active"])
         composite_score = (m7 + today_m * 1.5) * (1.0 + senti_7d) * persistence_bonus
 
@@ -357,7 +345,6 @@ def build_7d_consensus(history, today_str):
 
     ranked.sort(key=lambda x: x["composite_score"], reverse=True)
     return ranked
-
 
 # ============ HISTORICAL & CYCLE ANALYTICS ============
 def compute_cycle_metrics(prices, current_price):
@@ -404,16 +391,7 @@ def compute_cycle_metrics(prices, current_price):
         "ann_vol": round(ann_vol, 1),
     }
 
-
 def evaluate_investment_thesis(coin, md):
-    if not md or not md.get("price_stats"):
-        return {
-            "rating": "INSUFFICIENT DATA",
-            "horizon": "Unclassified",
-            "thesis": "Missing historical price series; inspect chart manually.",
-            "risk_note": "Unverified trend structure.",
-        }
-
     s = md["price_stats"]
     cur = md["current_price"] or 0
     senti_7d = coin["senti_7d"]
@@ -486,6 +464,7 @@ def evaluate_investment_thesis(coin, md):
         "thesis": thesis,
         "risk_note": " | ".join(risk_flags),
     }
+
 # ============ COINGECKO DATA ============
 def fetch_coingecko_coin_data(cg_id):
     try:
@@ -563,7 +542,6 @@ def fetch_coingecko_coin_data(cg_id):
         print(f"Coingecko {cg_id} error: {e}")
         return None
 
-
 def filter_headlines(all_headlines, ticker, limit=1):
     matches = []
     aliases = KNOWN_TICKERS.get(ticker, [ticker.lower()])
@@ -575,7 +553,6 @@ def filter_headlines(all_headlines, ticker, limit=1):
             break
     return matches
 
-
 def fmt_usd(val):
     if val is None:
         return "N/A"
@@ -585,17 +562,15 @@ def fmt_usd(val):
         return f"${val:,.4f}"
     return f"${val:,.2f}"
 
-
 # ============ MESSAGE BUILDER ============
-def build_message(ranked_7d, market_cache, all_headlines, active_days_stored):
+def build_message(verified_coins, ranked_7d, market_cache, all_headlines, active_days_stored):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
-        f"7D CONSENSUS & CYCLE BRIEF v4.1 | {now}",
+        f"7D CONSENSUS & CYCLE BRIEF v4.2 | {now}",
         "=" * 46,
         f"PAST 7 DAYS ROLLUP ({active_days_stored}/7d window logged):",
     ]
 
-    # Compact summary of all coins mentioned across the past 7 days (up to top 12)
     rollup_items = [
         f"{c['ticker']}({c['mentions_7d']}h/{c['days_active']}d,{c['senti_7d']:+.2f})"
         for c in ranked_7d[:12]
@@ -603,9 +578,9 @@ def build_message(ranked_7d, market_cache, all_headlines, active_days_stored):
     lines.append(" " + " | ".join(rollup_items))
     lines.append("=" * 46)
 
-    for i, coin in enumerate(ranked_7d[:4], 1):
+    for i, coin in enumerate(verified_coins, 1):
         ticker = coin["ticker"]
-        md = market_cache.get(ticker)
+        md = market_cache[ticker]
         verdict = evaluate_investment_thesis(coin, md)
         senti_emoji = "🟢" if coin["senti_7d"] > 0.2 else ("🔴" if coin["senti_7d"] < -0.2 else "🟡")
 
@@ -619,60 +594,56 @@ def build_message(ranked_7d, market_cache, all_headlines, active_days_stored):
             f"   Today: {coin['mentions']} hits ({coin['source_count']} feeds) | "
             f"Today Senti: {coin['avg_sentiment']:+.2f}"
         )
+        lines.append(
+            f"   Price: {fmt_usd(md['current_price'])} ({md['chg_24h']:+.1f}% 24h) | "
+            f"MCap: ${md['mcap']/1e9:,.2f}B"
+        )
 
-        if md:
-            lines.append(
-                f"   Price: {fmt_usd(md['current_price'])} ({md['chg_24h']:+.1f}% 24h) | "
-                f"MCap: ${md['mcap']/1e9:,.2f}B"
-            )
-            stats = md.get("price_stats", {})
-            if stats:
-                lines.append(
-                    f"   Trend: 7d {stats['ret_7d']:+.1f}% | 30d {stats['ret_30d']:+.1f}% | "
-                    f"52w Pos: {stats['range_pos']:.0f}% ({stats['dd_from_high']:.0f}% vs Peak)"
-                )
-                lines.append(
-                    f"   SMAs: 30d {fmt_usd(stats['sma_30'])} | 90d {fmt_usd(stats['sma_90'])} | "
-                    f"200d {fmt_usd(stats['sma_200'])}"
-                )
-                lines.append(
-                    f"   52w Band: {fmt_usd(stats['min_365d'])} - {fmt_usd(stats['max_365d'])}"
-                )
+        stats = md["price_stats"]
+        lines.append(
+            f"   Trend: 7d {stats['ret_7d']:+.1f}% | 30d {stats['ret_30d']:+.1f}% | "
+            f"52w Pos: {stats['range_pos']:.0f}% ({stats['dd_from_high']:.0f}% vs Peak)"
+        )
+        lines.append(
+            f"   SMAs: 30d {fmt_usd(stats['sma_30'])} | 90d {fmt_usd(stats['sma_90'])} | "
+            f"200d {fmt_usd(stats['sma_200'])}"
+        )
+        lines.append(
+            f"   52w Band: {fmt_usd(stats['min_365d'])} - {fmt_usd(stats['max_365d'])}"
+        )
 
-            lines.append(f"   Thesis: {verdict['thesis']}")
-            lines.append(f"   Risk: {verdict['risk_note']}")
+        lines.append(f"   Thesis: {verdict['thesis']}")
+        lines.append(f"   Risk: {verdict['risk_note']}")
 
-            if md["contract_address"]:
-                addr_short = md["contract_address"][:16] + "..."
-                lines.append(f"   Contract ({md['contract_chain']}): {addr_short}")
+        if md["contract_address"]:
+            addr_short = md["contract_address"][:16] + "..."
+            lines.append(f"   Contract ({md['contract_chain']}): {addr_short}")
 
-            headlines = filter_headlines(all_headlines, ticker, limit=1)
-            for h in headlines:
-                lines.append(f"   Catalyst: {h[:80]}")
+        headlines = filter_headlines(all_headlines, ticker, limit=1)
+        for h in headlines:
+            lines.append(f"   Catalyst: {h[:80]}")
 
         lines.append("-" * 46)
 
     lines.append("Note: Automated research only, not financial advice.")
     return "\n".join(lines)
 
-
 # ============ NTFY PUSH ============
 def send_ntfy(message):
-    encoded = message.encode("utf-8")[:3950]
+    encoded = message.encode("utf-8")[:3500]
     url = NTFY_BASE + NTFY_TOPIC
     resp = requests.post(
         url,
         data=encoded,
         headers={
-            "Title": "Crypto 7D Consensus & Cycle Brief v4.1",
+            "Title": "Crypto 7D Consensus & Cycle Brief v4.2",
             "Priority": "default",
             "Tags": "chart_with_upwards_trend,brain",
         },
         timeout=15,
     )
-    print(f"ntfy status: {resp.status_code}")
+    print(f"ntfy topic: {NTFY_TOPIC} | status: {resp.status_code}")
     return resp.status_code == 200
-
 
 # ============ MAIN ============
 def main():
@@ -699,20 +670,27 @@ def main():
 
     print("\nFetching Coingecko market & 365d historical data...")
     market_cache = {}
-    for coin in ranked_7d[:4]:
+    verified_coins = []
+    for coin in ranked_7d:
+        if len(verified_coins) >= 4:
+            break
         ticker = coin["ticker"]
         cg_id = TICKER_TO_CG_ID.get(ticker)
         if not cg_id:
             continue
         md = fetch_coingecko_coin_data(cg_id)
-        if md:
+        if md and md.get("price_stats"):
             market_cache[ticker] = md
+            verified_coins.append(coin)
         time.sleep(6)
 
-    message = build_message(ranked_7d, market_cache, all_headlines, len(history))
+    if not verified_coins:
+        print("No coins passed historical data filter, exiting")
+        return
+
+    message = build_message(verified_coins, ranked_7d, market_cache, all_headlines, len(history))
     print("\n" + message)
     send_ntfy(message)
-
 
 if __name__ == "__main__":
     main()
