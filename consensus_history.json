@@ -7,9 +7,9 @@
       "source_count": 1
     },
     "BTC": {
-      "avg_sentiment": 0.05,
-      "mentions": 60,
-      "score": 93.24,
+      "avg_sentiment": 0.051,
+      "mentions": 59,
+      "score": 91.76,
       "source_count": 8
     },
     "ETH": {
