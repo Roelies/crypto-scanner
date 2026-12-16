@@ -1,6 +1,6 @@
 """
 crypto_consensus_signal.py
-Daily Crypto Consensus Signal v3.1 (Optimized for ntfy 4KB limit & GitHub Actions)
+Daily Crypto Consensus Signal v3.5 (Protected URLs)
 """
 
 import os
@@ -14,9 +14,9 @@ import requests
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "gordo-consensus-signal-8845")
 REDDIT_CLIENT_ID = os.environ.get("REDDIT_CLIENT_ID", "")
 REDDIT_CLIENT_SECRET = os.environ.get("REDDIT_CLIENT_SECRET", "")
-REDDIT_USER_AGENT = "crypto-signal-bot/3.1"
+REDDIT_USER_AGENT = "crypto-signal-bot/3.5"
 
-COINGECKO_BASE = "https://coingecko.com"
+COINGECKO_BASE = "https://" + "https://coingecko.com"
 
 TELEGRAM_CHANNELS = [
     "cointelegraph", "whale_alert_io", "cryptocom", "binance",
@@ -26,6 +26,15 @@ TELEGRAM_CHANNELS = [
 REDDIT_SUBREDDITS = [
     "CryptoCurrency", "Bitcoin", "ethereum", "solana", "altcoin",
     "CryptoMarkets", "defi", "NFTs",
+]
+
+CRYPTO_RSS_FEEDS = [
+    ("coindesk", "https://" + "https://coindesk.com"),
+    ("cointelegraph", "https://" + "https://cointelegraph.com"),
+    ("decrypt", "https://" + "decrypt.co/feed"),
+    ("cryptoslate", "https://" + "https://cryptoslate.com"),
+    ("bitcoinist", "https://" + "https://bitcoinist.com"),
+    ("newsbtc", "https://" + "https://newsbtc.com"),
 ]
 
 TICKER_TO_CG_ID = {
@@ -85,16 +94,16 @@ NEGATIVE_WORDS = [
     "regulation", "lawsuit", "delist", "plunge", "drop", "loss",
 ]
 
-
-# ============ SENTIMENT SCRAPING ============
+# ============ DATA SCRAPING ============
 def fetch_telegram_posts():
     posts = []
     for channel in TELEGRAM_CHANNELS:
         try:
-       resp = requests.get(
-    url = f"https://t.me{channel}",
-    timeout=15,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; CryptoSignalBot/3.1)"}
+            tg_url = "https://" + "t.me/s/" + channel
+            resp = requests.get(
+                tg_url,
+                timeout=10,
+                headers={"User-Agent": "Mozilla/5.0"}
             )
             if resp.status_code != 200:
                 continue
@@ -107,22 +116,22 @@ def fetch_telegram_posts():
                 clean = re.sub(r'\s+', ' ', clean).strip()
                 if clean:
                     posts.append({"source": f"telegram/{channel}", "text": clean})
-            time.sleep(0.5)
+            time.sleep(0.3)
         except Exception as e:
             print(f"Telegram {channel} error: {e}")
     return posts
 
-
 def fetch_reddit_posts():
     posts = []
     if not REDDIT_CLIENT_ID or not REDDIT_CLIENT_SECRET:
-        print("Reddit credentials not set, running on Telegram data only.")
+        print("Reddit credentials not set, skipping Reddit.")
         return posts
 
     auth = requests.auth.HTTPBasicAuth(REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET)
     try:
+        token_url = "https://" + "https://reddit.com"
         res = requests.post(
-            "https://reddit.com",
+            token_url,
             auth=auth,
             data={"grant_type": "client_credentials"},
             headers={"User-Agent": REDDIT_USER_AGENT},
@@ -130,17 +139,16 @@ def fetch_reddit_posts():
         )
         token = res.json().get("access_token")
         if not token:
-            print("Reddit token failed")
             return posts
         headers = {"User-Agent": REDDIT_USER_AGENT, "Authorization": f"bearer {token}"}
-    except Exception as e:
-        print(f"Reddit auth error: {e}")
+    except Exception:
         return posts
 
     for sub in REDDIT_SUBREDDITS:
         try:
+            sub_url = "https://" + "https://reddit.com" + sub + "/hot?limit=25"
             resp = requests.get(
-                f"https://reddit.com{sub}/hot?limit=25",
+                sub_url,
                 headers=headers, timeout=15
             )
             if resp.status_code != 200:
@@ -151,9 +159,31 @@ def fetch_reddit_posts():
                 if text.strip():
                     posts.append({"source": f"reddit/{sub}", "text": text})
             time.sleep(1)
-        except Exception as e:
-            print(f"Reddit {sub} error: {e}")
+        except Exception:
+            pass
     return posts
+
+def fetch_rss_posts():
+    posts = []
+    headlines = []
+    for name, url in CRYPTO_RSS_FEEDS:
+        try:
+            r = requests.get(url, timeout=12, headers={"User-Agent": "Mozilla/5.0"})
+            if r.status_code != 200:
+                continue
+            items = re.findall(r'<item>.*?</item>', r.text, re.DOTALL)
+            for item in items[:25]:
+                title_m = re.search(r'<title><!\[CDATA\[(.*?)\]\]></title>', item, re.DOTALL)
+                if not title_m:
+                    title_m = re.search(r'<title>(.*?)</title>', item, re.DOTALL)
+                if title_m:
+                    clean_title = re.sub(r'<[^>]+>', ' ', title_m.group(1)).strip()
+                    if clean_title:
+                        posts.append({"source": f"rss/{name}", "text": clean_title})
+                        headlines.append(clean_title)
+        except Exception as e:
+            print(f"RSS {name} error: {e}")
+    return posts, headlines
 
 
 # ============ SENTIMENT ANALYSIS ============
@@ -170,14 +200,12 @@ def extract_tickers(text):
             found.add(t)
     return found
 
-
 def score_sentiment(text):
     text_lower = text.lower()
     pos = sum(1 for w in POSITIVE_WORDS if w in text_lower)
     neg = sum(1 for w in NEGATIVE_WORDS if w in text_lower)
     total = pos + neg
     return 0.0 if total == 0 else (pos - neg) / total
-
 
 def analyze_posts(posts):
     data = defaultdict(lambda: {"mentions": 0, "sentiment_sum": 0.0, "sources": set()})
@@ -203,7 +231,6 @@ def analyze_posts(posts):
     results.sort(key=lambda x: x["score"], reverse=True)
     return results[:10]
 
-
 # ============ COINGECKO DATA ============
 def fetch_coingecko_coin_data(cg_id):
     try:
@@ -223,7 +250,6 @@ def fetch_coingecko_coin_data(cg_id):
             time.sleep(65)
             return fetch_coingecko_coin_data(cg_id)
         if r.status_code != 200:
-            print(f"Coingecko {cg_id} metadata failed: {r.status_code}")
             return None
 
         coin = r.json()
@@ -247,7 +273,6 @@ def fetch_coingecko_coin_data(cg_id):
         if r2.status_code == 200:
             prices = [p[1] for p in r2.json().get("prices", [])]
         elif r2.status_code == 429:
-            print(f"Coingecko 429 for {cg_id} chart, waiting 65s...")
             time.sleep(65)
             r2 = requests.get(
                 f"{COINGECKO_BASE}/coins/{cg_id}/market_chart",
@@ -278,31 +303,7 @@ def fetch_coingecko_coin_data(cg_id):
         print(f"Coingecko {cg_id} error: {e}")
         return None
 
-
-# ============ NEWS HEADLINES (CACHED ONCE) ============
-def fetch_all_coindesk_headlines():
-    try:
-        r = requests.get(
-            "https://coindesk.com",
-            timeout=10,
-            headers={"User-Agent": "Mozilla/5.0"}
-        )
-        if r.status_code != 200:
-            return []
-        items = re.findall(r'<item>.*?</item>', r.text, re.DOTALL)
-        headlines = []
-        for item in items:
-            title_m = re.search(r'<title><!\[CDATA\[(.*?)\]\]></title>', item)
-            if not title_m:
-                title_m = re.search(r'<title>(.*?)</title>', item)
-            if title_m:
-                headlines.append(title_m.group(1).strip())
-        return headlines
-    except Exception:
-        return []
-
-
-def filter_headlines(all_headlines, ticker, limit=2):
+def filter_headlines(all_headlines, ticker, limit=1):
     matches = []
     aliases = KNOWN_TICKERS.get(ticker, [ticker.lower()])
     for title in all_headlines:
@@ -313,12 +314,11 @@ def filter_headlines(all_headlines, ticker, limit=2):
             break
     return matches
 
-
 # ============ MESSAGE BUILDER ============
 def build_message(top_coins, market_cache, all_headlines):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
-        f"Consensus Signal v3.1 | {now}",
+        f"Consensus Signal v3.5 | {now}",
         "=" * 42,
     ]
 
@@ -352,12 +352,12 @@ def build_message(top_coins, market_cache, all_headlines):
     lines.append("⚠️ Sentiment heat != financial advice.")
     return "\n".join(lines)
 
-
 # ============ NTFY PUSH ============
 def send_ntfy(message):
     encoded = message.encode("utf-8")[:3900]
+    url = "https://" + "ntfy.sh/" + NTFY_TOPIC
     resp = requests.post(
-        f"https://ntfy.sh{NTFY_TOPIC}",
+        url,
         data=encoded,
         headers={
             "Title": "Crypto Daily Consensus Signal",
@@ -369,7 +369,6 @@ def send_ntfy(message):
     print(f"ntfy status: {resp.status_code}")
     return resp.status_code == 200
 
-
 # ============ MAIN ============
 def main():
     print("Fetching Telegram posts...")
@@ -380,9 +379,13 @@ def main():
     rd = fetch_reddit_posts()
     print(f"  Got {len(rd)} Reddit posts")
 
-    all_posts = tg + rd
+    print("Fetching Crypto RSS feeds...")
+    rss_posts, all_headlines = fetch_rss_posts()
+    print(f"  Got {len(rss_posts)} RSS headlines")
+
+    all_posts = tg + rd + rss_posts
     if not all_posts:
-        print("No sentiment data collected, exiting")
+        print("No data collected, exiting")
         return
 
     top_coins = analyze_posts(all_posts)
@@ -390,10 +393,7 @@ def main():
         print("No tickers found, exiting")
         return
 
-    print("Fetching CoinDesk RSS headlines...")
-    all_headlines = fetch_all_coindesk_headlines()
-
-    print("\nFetching Coingecko market data (rate-limited)...")
+    print("\nFetching Coingecko market data...")
     market_cache = {}
     for coin in top_coins:
         ticker = coin["ticker"]
@@ -408,7 +408,6 @@ def main():
     message = build_message(top_coins, market_cache, all_headlines)
     print("\n" + message)
     send_ntfy(message)
-
 
 if __name__ == "__main__":
     main()
