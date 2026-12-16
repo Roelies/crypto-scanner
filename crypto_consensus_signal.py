@@ -92,7 +92,7 @@ def fetch_telegram_posts():
     for channel in TELEGRAM_CHANNELS:
         try:
             resp = requests.get(
-                f"https://t.me{channel}",
+                url = f"https://t.me{channel}"
                 timeout=15,
                 headers={"User-Agent": "Mozilla/5.0 (compatible; CryptoSignalBot/3.1)"}
             )
