@@ -38,14 +38,13 @@ REDDIT_SUBREDDITS = [
 ]
 
 CRYPTO_RSS_FEEDS = [
-    ("coindesk", "https://" + "https://coindesk.com" + "/arc/outboundfeeds/rss/"),
+    ("coindesk", "https://" + "www.coindesk.com" + "/arc/outboundfeeds/rss/"),
     ("cointelegraph", "https://" + "cointelegraph.com" + "/rss"),
     ("decrypt", "https://" + "decrypt.co" + "/feed"),
     ("cryptoslate", "https://" + "cryptoslate.com" + "/feed/"),
     ("bitcoinist", "https://" + "bitcoinist.com" + "/feed/"),
-    ("newsbtc", "https://" + "https://newsbtc.com" + "/feed/"),
+    ("newsbtc", "https://" + "www.newsbtc.com" + "/feed/"),
 ]
-
 TICKER_TO_CG_ID = {
     "BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana",
     "BNB": "binancecoin", "XRP": "ripple", "ADA": "cardano",
