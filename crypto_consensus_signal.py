@@ -91,9 +91,9 @@ def fetch_telegram_posts():
     posts = []
     for channel in TELEGRAM_CHANNELS:
         try:
-            resp = requests.get(
-                url = f"https://t.me{channel}"
-                timeout=15,
+       resp = requests.get(
+    url = f"https://t.me{channel}",
+    timeout=15,
                 headers={"User-Agent": "Mozilla/5.0 (compatible; CryptoSignalBot/3.1)"}
             )
             if resp.status_code != 200:
