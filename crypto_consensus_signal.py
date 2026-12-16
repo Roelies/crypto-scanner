@@ -22,9 +22,10 @@ ROLLING_DAYS = 7
 
 COINGECKO_BASE = "https://" + "https://coingecko.com" + "/api/v3"
 TG_BASE = "https://" + "t.me" + "/s/"
-REDDIT_TOKEN_URL = "https://" + "https://reddit.com" + "/api/v1/access_token"
+REDDIT_TOKEN_URL = "https://" + "www.reddit.com" + "/api/v1/access_token"
 REDDIT_API_BASE = "https://" + "https://reddit.com" + "/r/"
 NTFY_BASE = "https://" + "ntfy.sh" + "/"
+
 
 TELEGRAM_CHANNELS = [
     "cointelegraph", "whale_alert_io", "cryptocom", "binance",
