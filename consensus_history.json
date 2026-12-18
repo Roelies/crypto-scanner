@@ -80,5 +80,55 @@
       "score": 1.16,
       "source_count": 2
     }
+  },
+  "2026-12-18": {
+    "BTC": {
+      "avg_sentiment": 0.127,
+      "mentions": 55,
+      "score": 91.76,
+      "source_count": 7
+    },
+    "ETH": {
+      "avg_sentiment": 0.111,
+      "mentions": 9,
+      "score": 14.8,
+      "source_count": 6
+    },
+    "NEAR": {
+      "avg_sentiment": -0.333,
+      "mentions": 3,
+      "score": 2.48,
+      "source_count": 3
+    },
+    "OP": {
+      "avg_sentiment": 1.0,
+      "mentions": 1,
+      "score": 2.16,
+      "source_count": 1
+    },
+    "SOL": {
+      "avg_sentiment": 0.0,
+      "mentions": 6,
+      "score": 8.4,
+      "source_count": 5
+    },
+    "SUI": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "UNI": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "XRP": {
+      "avg_sentiment": -0.333,
+      "mentions": 6,
+      "score": 5.28,
+      "source_count": 4
+    }
   }
 }
