@@ -130,5 +130,73 @@
       "score": 5.28,
       "source_count": 4
     }
+  },
+  "2026-12-19": {
+    "AAVE": {
+      "avg_sentiment": -0.333,
+      "mentions": 3,
+      "score": 2.32,
+      "source_count": 2
+    },
+    "BNB": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "BTC": {
+      "avg_sentiment": 0.048,
+      "mentions": 63,
+      "score": 97.68,
+      "source_count": 8
+    },
+    "ETH": {
+      "avg_sentiment": 0.0,
+      "mentions": 8,
+      "score": 11.2,
+      "source_count": 5
+    },
+    "LINK": {
+      "avg_sentiment": 0.0,
+      "mentions": 4,
+      "score": 4.32,
+      "source_count": 1
+    },
+    "NEAR": {
+      "avg_sentiment": -0.333,
+      "mentions": 3,
+      "score": 2.48,
+      "source_count": 3
+    },
+    "SOL": {
+      "avg_sentiment": -0.2,
+      "mentions": 5,
+      "score": 5.28,
+      "source_count": 4
+    },
+    "SUI": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "TAO": {
+      "avg_sentiment": 1.0,
+      "mentions": 1,
+      "score": 2.16,
+      "source_count": 1
+    },
+    "UNI": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "XRP": {
+      "avg_sentiment": 1.0,
+      "mentions": 1,
+      "score": 2.16,
+      "source_count": 1
+    }
   }
 }
