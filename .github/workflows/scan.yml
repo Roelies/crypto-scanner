@@ -1,4 +1,4 @@
-name: Crypto Launch Scanner
+name: Run Crypto Scanner
 
 on:
   schedule:
@@ -9,18 +9,31 @@ permissions:
   contents: write
 
 jobs:
-  scan:
+  run-crypto-scanner:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests
-      - run: python crypto_scanner.py
-      - name: Save alert history
+
+      - name: Install dependencies
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add alerted_tokens.txt watchlist_state.json
-          git diff --staged --quiet || (git commit -m "Update alert history" && git push)
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Run crypto_scanner.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_SCANNER }}
+        run: python crypto_scanner.py
+
+      - name: Save watchlist state
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add watchlist_state.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update watchlist state" && git pull --rebase && git push)
