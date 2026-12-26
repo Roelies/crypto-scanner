@@ -1,4 +1,4 @@
-name: Run Crypto Scanner
+name: Daily Crypto Consensus Signal
 
 on:
   schedule:
