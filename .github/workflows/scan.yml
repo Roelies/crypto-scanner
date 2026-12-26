@@ -28,8 +28,8 @@ jobs:
 
       - name: Run crypto_scanner.py
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_SCANNER }}
-        run: python crypto_scanner.py
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Save watchlist state
         run: |
