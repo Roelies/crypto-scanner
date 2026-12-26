@@ -1,16 +1,17 @@
-name: Top 10 Crypto Conviction Alert
+name: Run Top 10 Scanner
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  run-top10:
+  run-top10-scanner:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,19 +19,21 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
 
-      - name: Run Top 10 Conviction Alert
+      - name: Run top10_alert.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_TOP10 }}
         run: python top10_alert.py
 
-      - name: Save updated state
+      - name: Save top10 state
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add -f top10_state.json
-          git diff --staged --quiet || git commit -m "Update top10_state.json"
-          git pull --rebase
-          git push
+          git add -A
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update top10 state" && git pull --rebase && git push)
