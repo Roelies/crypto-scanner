@@ -2,8 +2,9 @@ name: Run Top 10 Scanner
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
-  workflow_dispatch:
+    - cron: '*/15 * * * *' # Regular check every 15 min (alerts only if list changes)
+    - cron: '0 8 * * 1'    # Weekly summary every Monday at 08:00 UTC (10:00 AM SAST)
+  workflow_dispatch:       # Manual test runs also force-send an alert
 
 permissions:
   contents: write
@@ -29,7 +30,13 @@ jobs:
       - name: Run top10_alert.py
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python top10_alert.py
+          COINGECKO_DEMO_API_KEY: ${{ secrets.COINGECKO_DEMO_API_KEY }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 8 * * 1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python top10_alert.py --force
+          else
+            python top10_alert.py
+          fi
 
       - name: Save top10 state
         run: |
