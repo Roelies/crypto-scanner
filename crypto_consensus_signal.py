@@ -13,7 +13,7 @@ from collections import defaultdict
 import requests
 
 # ============ CONFIG ============
-NTFY_TOPIC = (os.environ.get("NTFY_TOPIC") or "gordo-consensus-signal-8845").strip()
+NTFY_TOPIC = (os.environ.get("NTFY_TOPIC") or "").strip()
 REDDIT_CLIENT_ID = os.environ.get("REDDIT_CLIENT_ID", "")
 REDDIT_CLIENT_SECRET = os.environ.get("REDDIT_CLIENT_SECRET", "")
 REDDIT_USER_AGENT = "crypto-signal-bot/4.2"
