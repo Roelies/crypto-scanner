@@ -35,7 +35,7 @@ except ImportError:
 # CONFIGURATION
 # ─────────────────────────────────────────────────────────────
 SLASH = chr(47)
-DEFAULT_NTFY_TOPIC = "gordo-top10-conviction-8844"
+DEFAULT_NTFY_TOPIC = ""
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", DEFAULT_NTFY_TOPIC).strip()
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "".join(["https://", "ntfy", ".sh"])).strip()
 STATE_FILE = Path(os.environ.get("STATE_FILE", "top10_state.json"))
