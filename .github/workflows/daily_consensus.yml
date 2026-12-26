@@ -1,16 +1,15 @@
-name: Daily Crypto Consensus Signal
+name: Run Crypto Scanner
 
 on:
   schedule:
-    # Runs every day at 08:00 UTC (10:00 AM SAST)
-    - cron: '0 8 * * *'
-  workflow_dispatch:
+    - cron: '*/15 * * * *' # Runs every 15 minutes (change to */5 * * * * for every 5 min)
+  workflow_dispatch: # Allows manual testing from the Actions tab
 
 permissions:
   contents: write
 
 jobs:
-  run-consensus:
+  run-scanner:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,21 +23,18 @@ jobs:
 
       - name: Install dependencies
         run: |
+          python -m pip install --upgrade pip
           pip install requests
 
-      - name: Run Consensus Signal
+      - name: Run Scanner Script
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
-          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
-        run: |
-          python crypto_consensus_signal.py
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python breakout_scanner.py
 
-      - name: Commit 7-day consensus history
+      - name: Save updated state file
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git add consensus_history.json
-          git diff --staged --quiet || git commit -m "Update 7-day consensus history"
-          git pull --rebase
-          git push
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update state" && git pull --rebase && git push)
