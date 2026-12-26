@@ -2,7 +2,7 @@ name: Daily Crypto Consensus Signal
 
 on:
   schedule:
-    - cron: '0 8 * * *' # Runs once daily at 08:00 UTC (10:00 AM SAST)
+    - cron: '0 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,11 +26,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests google-genai
 
-      - name: Run daily_consensus.py
+      - name: Run crypto_consensus_signal.py
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_CONSENSUS }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python daily_consensus.py
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: python crypto_consensus_signal.py
 
       - name: Save consensus state
         run: |
