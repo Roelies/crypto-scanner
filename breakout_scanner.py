@@ -9,7 +9,7 @@ from urllib3.util.retry import Retry
 # ==========================================
 # CONFIGURATION & HARD GATES
 # ==========================================
-NTFY_TOPIC = "gordo-crypto-alerts-8843"
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 STATE_FILE = "breakout_state_v2.json"
 
 NTFY_BASE = "".join(["https://", "ntfy", ".sh"])
