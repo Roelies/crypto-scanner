@@ -1,4 +1,4 @@
-name: Run Crypto Scanner
+name: Run Breakout Scanner
 
 on:
   schedule:
