@@ -1,0 +1,55 @@
+{
+  "base:0x8c0d3adcf8ce094e1ae437557ec90a6374dc9bdd": {
+    "last_evaluated_candle": 1798272000,
+    "liq_samples": [
+      {
+        "liq": 183404.48,
+        "ts": 1798289093.2408578
+      }
+    ]
+  },
+  "base:0x9cb41fd9dc6891bae8187029461bfaadf6cc0c69": {
+    "last_evaluated_candle": 1798272000,
+    "liq_samples": [
+      {
+        "liq": 246083.08,
+        "ts": 1798289085.6840858
+      }
+    ]
+  },
+  "base:0xb200000000000000000000bdb78b7b145fb15d7f": {
+    "last_evaluated_candle": 1798272000,
+    "liq_samples": [
+      {
+        "liq": 222719.61,
+        "ts": 1798289089.1749442
+      }
+    ]
+  },
+  "solana:FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42": {
+    "last_evaluated_candle": 1798272000,
+    "liq_samples": [
+      {
+        "liq": 85604.86,
+        "ts": 1798289037.5931466
+      }
+    ]
+  },
+  "solana:FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": {
+    "last_evaluated_candle": 1798272000,
+    "liq_samples": [
+      {
+        "liq": 147671.37,
+        "ts": 1798289048.2570548
+      }
+    ]
+  },
+  "solana:GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump": {
+    "liq_samples": [
+      {
+        "liq": 245206.41,
+        "ts": 1798289055.2824955
+      }
+    ]
+  }
+}
