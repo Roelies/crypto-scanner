@@ -1,16 +1,17 @@
-name: Multi-Chain Breakout Screener
+name: Run Crypto Scanner
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
-  workflow_dispatch:
+    - cron: '*/15 * * * *' # Runs every 15 minutes (change to */5 * * * * for every 5 min)
+  workflow_dispatch: # Allows manual testing from the Actions tab
 
 permissions:
   contents: write
 
 jobs:
-  run-screener:
+  run-scanner:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,14 +22,19 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
 
-      - name: Run Breakout Screener
+      - name: Run Scanner Script
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python breakout_scanner.py
 
-      - name: Save breakout state
+      - name: Save updated state file
         run: |
-          git config --local user.email "41898282+github-actions[bot]@github.com"
+          git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add breakout_state.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update breakout state" && git pull --rebase && git push)
+          git add -A
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update state" && git pull --rebase && git push)
