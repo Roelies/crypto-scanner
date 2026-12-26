@@ -2,14 +2,14 @@ name: Daily Crypto Consensus Signal
 
 on:
   schedule:
-    - cron: '*/15 * * * *' # Runs every 15 minutes (change to */5 * * * * for every 5 min)
-  workflow_dispatch: # Allows manual testing from the Actions tab
+    - cron: '0 8 * * *' # Runs once daily at 08:00 UTC (10:00 AM SAST)
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  run-scanner:
+  daily-consensus:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,17 +24,17 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests
+          pip install requests google-genai
 
-      - name: Run Scanner Script
+      - name: Run daily_consensus.py
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_CONSENSUS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python breakout_scanner.py
+        run: python daily_consensus.py
 
-      - name: Save updated state file
+      - name: Save consensus state
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
           git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update state" && git pull --rebase && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update consensus state" && git pull --rebase && git push)
