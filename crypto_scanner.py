@@ -5,7 +5,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-NTFY_TOPIC = "gordo-crypto-alerts-8841"
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 HISTORY_FILE = "alerted_tokens.txt"
 WATCHLIST_FILE = "watchlist_state.json"
 
