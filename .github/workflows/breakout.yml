@@ -22,16 +22,14 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        
         run: |
           python -m pip install --upgrade pip
           pip install requests pandas numpy
 
       - name: Run breakout_scanner.py
         env:
-       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python breakout_scanner.py
 
       - name: Save breakout state
         run: |
