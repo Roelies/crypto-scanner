@@ -2,14 +2,14 @@ name: Run Breakout Scanner
 
 on:
   schedule:
-    - cron: '*/15 * * * *' # Runs every 15 minutes (change to */5 * * * * for every 5 min)
-  workflow_dispatch: # Allows manual testing from the Actions tab
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  run-scanner:
+  run-breakout-scanner:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,17 +24,16 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests
+          pip install requests pandas numpy
 
-      - name: Run Scanner Script
+      - name: Run breakout_scanner.py
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_BREAKOUT }}
         run: python breakout_scanner.py
 
-      - name: Save updated state file
+      - name: Save breakout state
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
           git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update state" && git pull --rebase && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update breakout state" && git pull --rebase && git push)
