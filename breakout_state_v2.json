@@ -1,4 +1,13 @@
 {
+  "avalanche:0x9a5926fd88f747c357738b1e82afb46ab80f0a6b": {
+    "last_evaluated_candle": 1798444800,
+    "liq_samples": [
+      {
+        "liq": 5001562.48,
+        "ts": 1798460976.7299576
+      }
+    ]
+  },
   "base:0x8c0d3adcf8ce094e1ae437557ec90a6374dc9bdd": {
     "last_evaluated_candle": 1798387200,
     "liq_samples": [
@@ -506,11 +515,15 @@
       {
         "liq": 223081.9,
         "ts": 1798457958.102492
+      },
+      {
+        "liq": 224348.55,
+        "ts": 1798460956.9587433
       }
     ]
   },
   "base:0xb1a03eda10342529bbf8eb700a06c60441fef25d": {
-    "last_evaluated_candle": 1798430400,
+    "last_evaluated_candle": 1798444800,
     "liq_samples": [
       {
         "liq": 282912.17,
@@ -623,6 +636,10 @@
       {
         "liq": 272623.4,
         "ts": 1798457957.216034
+      },
+      {
+        "liq": 262058.97,
+        "ts": 1798460954.7916934
       }
     ]
   },
@@ -1015,7 +1032,7 @@
     ]
   },
   "solana:Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump": {
-    "last_evaluated_candle": 1798430400,
+    "last_evaluated_candle": 1798444800,
     "liq_samples": [
       {
         "liq": 2411807.71,
@@ -1092,6 +1109,10 @@
       {
         "liq": 2326474.01,
         "ts": 1798457913.5824182
+      },
+      {
+        "liq": 2305727.04,
+        "ts": 1798460913.471936
       }
     ]
   },
@@ -1149,7 +1170,7 @@
     ]
   },
   "solana:FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": {
-    "last_evaluated_candle": 1798430400,
+    "last_evaluated_candle": 1798444800,
     "liq_samples": [
       {
         "liq": 147671.37,
@@ -1222,6 +1243,10 @@
       {
         "liq": 139523.16,
         "ts": 1798457893.6429677
+      },
+      {
+        "liq": 140171.73,
+        "ts": 1798460889.0471165
       }
     ]
   },
@@ -1503,6 +1528,19 @@
       {
         "liq": 296471.64,
         "ts": 1798457912.8270562
+      },
+      {
+        "liq": 291152.62,
+        "ts": 1798460912.8259702
+      }
+    ]
+  },
+  "solana:NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump": {
+    "last_evaluated_candle": 1798444800,
+    "liq_samples": [
+      {
+        "liq": 191857.62,
+        "ts": 1798460921.467729
       }
     ]
   },
