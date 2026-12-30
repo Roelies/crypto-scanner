@@ -1,66 +1,4 @@
 {
-  "2026-12-23": {
-    "ADA": {
-      "avg_sentiment": 0.0,
-      "mentions": 1,
-      "score": 1.08,
-      "source_count": 1
-    },
-    "ARB": {
-      "avg_sentiment": 0.0,
-      "mentions": 1,
-      "score": 1.08,
-      "source_count": 1
-    },
-    "BTC": {
-      "avg_sentiment": 0.068,
-      "mentions": 59,
-      "score": 93.24,
-      "source_count": 8
-    },
-    "DOT": {
-      "avg_sentiment": 0.5,
-      "mentions": 2,
-      "score": 3.48,
-      "source_count": 2
-    },
-    "ETH": {
-      "avg_sentiment": 0.0,
-      "mentions": 7,
-      "score": 9.24,
-      "source_count": 4
-    },
-    "LINK": {
-      "avg_sentiment": 0.0,
-      "mentions": 1,
-      "score": 1.08,
-      "source_count": 1
-    },
-    "NEAR": {
-      "avg_sentiment": 0.0,
-      "mentions": 2,
-      "score": 2.32,
-      "source_count": 2
-    },
-    "PEPE": {
-      "avg_sentiment": 0.0,
-      "mentions": 1,
-      "score": 1.08,
-      "source_count": 1
-    },
-    "SOL": {
-      "avg_sentiment": 0.0,
-      "mentions": 2,
-      "score": 2.32,
-      "source_count": 2
-    },
-    "XRP": {
-      "avg_sentiment": -0.333,
-      "mentions": 3,
-      "score": 2.48,
-      "source_count": 3
-    }
-  },
   "2026-12-24": {
     "ARB": {
       "avg_sentiment": 0.0,
@@ -333,6 +271,62 @@
       "mentions": 4,
       "score": 6.6,
       "source_count": 4
+    }
+  },
+  "2026-12-30": {
+    "AAVE": {
+      "avg_sentiment": 0.0,
+      "mentions": 4,
+      "score": 4.96,
+      "source_count": 3
+    },
+    "BTC": {
+      "avg_sentiment": 0.143,
+      "mentions": 42,
+      "score": 71.04,
+      "source_count": 8
+    },
+    "DOGE": {
+      "avg_sentiment": 0.0,
+      "mentions": 2,
+      "score": 2.32,
+      "source_count": 2
+    },
+    "ETH": {
+      "avg_sentiment": 0.25,
+      "mentions": 8,
+      "score": 14.8,
+      "source_count": 6
+    },
+    "LINK": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "MATIC": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "SOL": {
+      "avg_sentiment": -0.167,
+      "mentions": 6,
+      "score": 7.0,
+      "source_count": 5
+    },
+    "TAO": {
+      "avg_sentiment": -1.0,
+      "mentions": 1,
+      "score": 0.0,
+      "source_count": 1
+    },
+    "XRP": {
+      "avg_sentiment": -0.667,
+      "mentions": 3,
+      "score": 1.24,
+      "source_count": 3
     }
   }
 }
