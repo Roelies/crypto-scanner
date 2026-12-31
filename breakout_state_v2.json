@@ -1,10 +1,14 @@
 {
   "arbitrum:0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": {
-    "last_evaluated_candle": 1798689600,
+    "last_evaluated_candle": 1798704000,
     "liq_samples": [
       {
         "liq": 1256176.65,
         "ts": 1798710948.8883882
+      },
+      {
+        "liq": 1225876.82,
+        "ts": 1798733676.9272094
       }
     ]
   },
@@ -255,7 +259,7 @@
     ]
   },
   "base:0x9cb41fd9dc6891bae8187029461bfaadf6cc0c69": {
-    "last_evaluated_candle": 1798704000,
+    "last_evaluated_candle": 1798718400,
     "liq_samples": [
       {
         "liq": 246083.08,
@@ -896,6 +900,10 @@
       {
         "liq": 231896.56,
         "ts": 1798730928.4561656
+      },
+      {
+        "liq": 223177.1,
+        "ts": 1798733650.1015213
       }
     ]
   },
@@ -1812,7 +1820,7 @@
     ]
   },
   "bsc:0x92aa03137385f18539301349dcfc9ebc923ffb10": {
-    "last_evaluated_candle": 1798704000,
+    "last_evaluated_candle": 1798718400,
     "liq_samples": [
       {
         "liq": 5123447.81,
@@ -2057,6 +2065,10 @@
       {
         "liq": 3333033.15,
         "ts": 1798730910.7731526
+      },
+      {
+        "liq": 3321557.99,
+        "ts": 1798733631.389861
       }
     ]
   },
@@ -2273,7 +2285,7 @@
     ]
   },
   "solana:FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": {
-    "last_evaluated_candle": 1798689600,
+    "last_evaluated_candle": 1798718400,
     "liq_samples": [
       {
         "liq": 147671.37,
@@ -2514,11 +2526,15 @@
       {
         "liq": 208164.55,
         "ts": 1798730854.356597
+      },
+      {
+        "liq": 204329.4,
+        "ts": 1798733579.463431
       }
     ]
   },
   "solana:GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump": {
-    "last_evaluated_candle": 1798704000,
+    "last_evaluated_candle": 1798718400,
     "liq_samples": [
       {
         "liq": 245206.41,
@@ -3019,6 +3035,10 @@
       {
         "liq": 348516.38,
         "ts": 1798730886.4803712
+      },
+      {
+        "liq": 317732.11,
+        "ts": 1798733610.360787
       }
     ]
   },
@@ -3032,7 +3052,7 @@
     ]
   },
   "solana:NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump": {
-    "last_evaluated_candle": 1798704000,
+    "last_evaluated_candle": 1798718400,
     "liq_samples": [
       {
         "liq": 191857.62,
@@ -3321,6 +3341,10 @@
       {
         "liq": 266824.28,
         "ts": 1798730890.9966445
+      },
+      {
+        "liq": 248749.61,
+        "ts": 1798733612.491596
       }
     ]
   },
