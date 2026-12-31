@@ -1,60 +1,4 @@
 {
-  "2026-12-24": {
-    "ARB": {
-      "avg_sentiment": 0.0,
-      "mentions": 1,
-      "score": 1.08,
-      "source_count": 1
-    },
-    "BNB": {
-      "avg_sentiment": 1.0,
-      "mentions": 1,
-      "score": 2.16,
-      "source_count": 1
-    },
-    "BTC": {
-      "avg_sentiment": 0.069,
-      "mentions": 48,
-      "score": 75.97,
-      "source_count": 8
-    },
-    "DOT": {
-      "avg_sentiment": 1.0,
-      "mentions": 1,
-      "score": 2.16,
-      "source_count": 1
-    },
-    "ETH": {
-      "avg_sentiment": 0.125,
-      "mentions": 8,
-      "score": 12.6,
-      "source_count": 5
-    },
-    "LINK": {
-      "avg_sentiment": 0.0,
-      "mentions": 1,
-      "score": 1.08,
-      "source_count": 1
-    },
-    "NEAR": {
-      "avg_sentiment": 0.25,
-      "mentions": 4,
-      "score": 6.2,
-      "source_count": 3
-    },
-    "SOL": {
-      "avg_sentiment": -0.5,
-      "mentions": 2,
-      "score": 1.16,
-      "source_count": 2
-    },
-    "XRP": {
-      "avg_sentiment": -0.25,
-      "mentions": 4,
-      "score": 3.96,
-      "source_count": 4
-    }
-  },
   "2026-12-26": {
     "AAVE": {
       "avg_sentiment": 0.0,
@@ -321,6 +265,80 @@
       "mentions": 1,
       "score": 0.0,
       "source_count": 1
+    },
+    "XRP": {
+      "avg_sentiment": -0.667,
+      "mentions": 3,
+      "score": 1.24,
+      "source_count": 3
+    }
+  },
+  "2026-12-31": {
+    "AAVE": {
+      "avg_sentiment": 0.0,
+      "mentions": 3,
+      "score": 3.72,
+      "source_count": 3
+    },
+    "ADA": {
+      "avg_sentiment": -0.5,
+      "mentions": 2,
+      "score": 1.16,
+      "source_count": 2
+    },
+    "BTC": {
+      "avg_sentiment": 0.214,
+      "mentions": 42,
+      "score": 75.48,
+      "source_count": 7
+    },
+    "DOGE": {
+      "avg_sentiment": 0.0,
+      "mentions": 3,
+      "score": 3.72,
+      "source_count": 3
+    },
+    "ETH": {
+      "avg_sentiment": 0.1,
+      "mentions": 10,
+      "score": 16.28,
+      "source_count": 6
+    },
+    "LINK": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "NEAR": {
+      "avg_sentiment": -0.5,
+      "mentions": 2,
+      "score": 1.16,
+      "source_count": 2
+    },
+    "PEPE": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "SOL": {
+      "avg_sentiment": -0.2,
+      "mentions": 5,
+      "score": 5.28,
+      "source_count": 4
+    },
+    "SUI": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "TAO": {
+      "avg_sentiment": -1.0,
+      "mentions": 5,
+      "score": 0.0,
+      "source_count": 4
     },
     "XRP": {
       "avg_sentiment": -0.667,
