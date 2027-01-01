@@ -267,7 +267,7 @@
     ]
   },
   "base:0x9cb41fd9dc6891bae8187029461bfaadf6cc0c69": {
-    "last_evaluated_candle": 1798804800,
+    "last_evaluated_candle": 1798819200,
     "liq_samples": [
       {
         "liq": 246083.08,
@@ -1060,6 +1060,10 @@
       {
         "liq": 220555.25,
         "ts": 1798833231.8859158
+      },
+      {
+        "liq": 218134.39,
+        "ts": 1798835145.5025494
       }
     ]
   },
@@ -1976,7 +1980,7 @@
     ]
   },
   "bsc:0x92aa03137385f18539301349dcfc9ebc923ffb10": {
-    "last_evaluated_candle": 1798804800,
+    "last_evaluated_candle": 1798819200,
     "liq_samples": [
       {
         "liq": 5123447.81,
@@ -2373,6 +2377,10 @@
       {
         "liq": 3330632.97,
         "ts": 1798833216.9354258
+      },
+      {
+        "liq": 3347659.11,
+        "ts": 1798835130.8199806
       }
     ]
   },
@@ -2706,7 +2714,7 @@
     ]
   },
   "solana:FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": {
-    "last_evaluated_candle": 1798804800,
+    "last_evaluated_candle": 1798819200,
     "liq_samples": [
       {
         "liq": 147671.37,
@@ -3099,6 +3107,10 @@
       {
         "liq": 171190.8,
         "ts": 1798833201.2739482
+      },
+      {
+        "liq": 173026.37,
+        "ts": 1798835115.2817087
       }
     ]
   },
