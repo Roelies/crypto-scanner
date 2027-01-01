@@ -267,7 +267,7 @@
     ]
   },
   "base:0x9cb41fd9dc6891bae8187029461bfaadf6cc0c69": {
-    "last_evaluated_candle": 1798761600,
+    "last_evaluated_candle": 1798776000,
     "liq_samples": [
       {
         "liq": 246083.08,
@@ -996,6 +996,10 @@
       {
         "liq": 213433.21,
         "ts": 1798789974.8660843
+      },
+      {
+        "liq": 213486.02,
+        "ts": 1798792846.7479272
       }
     ]
   },
@@ -2245,11 +2249,15 @@
       {
         "liq": 3158316.03,
         "ts": 1798789957.3329773
+      },
+      {
+        "liq": 3147306.19,
+        "ts": 1798792831.2457447
       }
     ]
   },
   "ethereum:0x0b57b7333c43fe900d17a81bddc67c88c825afd6": {
-    "last_evaluated_candle": 1798761600,
+    "last_evaluated_candle": 1798776000,
     "liq_samples": [
       {
         "liq": 635091.05,
@@ -2302,6 +2310,10 @@
       {
         "liq": 635238.54,
         "ts": 1798789952.316775
+      },
+      {
+        "liq": 635238.21,
+        "ts": 1798792826.6991653
       }
     ]
   },
@@ -2518,7 +2530,7 @@
     ]
   },
   "solana:FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": {
-    "last_evaluated_candle": 1798761600,
+    "last_evaluated_candle": 1798776000,
     "liq_samples": [
       {
         "liq": 147671.37,
@@ -2847,6 +2859,10 @@
       {
         "liq": 180937.5,
         "ts": 1798789938.1541212
+      },
+      {
+        "liq": 184622.94,
+        "ts": 1798792813.723577
       }
     ]
   },
