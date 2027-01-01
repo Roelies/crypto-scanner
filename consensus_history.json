@@ -346,5 +346,67 @@
       "score": 1.24,
       "source_count": 3
     }
+  },
+  "2027-01-01": {
+    "AAVE": {
+      "avg_sentiment": 0.0,
+      "mentions": 2,
+      "score": 2.32,
+      "source_count": 2
+    },
+    "ADA": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "BTC": {
+      "avg_sentiment": 0.2,
+      "mentions": 50,
+      "score": 88.8,
+      "source_count": 7
+    },
+    "DOGE": {
+      "avg_sentiment": 0.0,
+      "mentions": 2,
+      "score": 2.32,
+      "source_count": 2
+    },
+    "ETH": {
+      "avg_sentiment": 0.222,
+      "mentions": 9,
+      "score": 15.4,
+      "source_count": 5
+    },
+    "PEPE": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "SOL": {
+      "avg_sentiment": -0.2,
+      "mentions": 5,
+      "score": 5.28,
+      "source_count": 4
+    },
+    "SUI": {
+      "avg_sentiment": 0.0,
+      "mentions": 1,
+      "score": 1.08,
+      "source_count": 1
+    },
+    "TAO": {
+      "avg_sentiment": -1.0,
+      "mentions": 3,
+      "score": 0.0,
+      "source_count": 2
+    },
+    "XRP": {
+      "avg_sentiment": 0.25,
+      "mentions": 4,
+      "score": 6.2,
+      "source_count": 3
+    }
   }
 }
