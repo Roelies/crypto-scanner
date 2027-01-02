@@ -1,0 +1,16 @@
+{
+  "require_listed_company": false,
+  "coins": [
+    ["APTUSD", "aptos"],
+    ["AVAXUSD", "avalanche-2"],
+    ["HBARUSD", "hedera-hashgraph"],
+    ["LINKUSD", "chainlink"],
+    ["SOLUSD", "solana"],
+    ["XRPUSD", "ripple"],
+    ["POLUSD", "polygon-ecosystem-token"],
+    ["CROUSD", "crypto-com-chain"],
+    ["0X0USD", "0x0-ai-ai-smart-contract"],
+    ["PAALUSD", "paal-ai"]
+  ],
+  "company_evidence": []
+}
