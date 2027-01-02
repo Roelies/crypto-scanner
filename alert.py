@@ -10,8 +10,9 @@ import urllib.error
 
 WATCHLIST_FILE = "watchlist.json"
 REPORT_FILE = "weekly-altcoin-alert.txt"
-COINGECKO_BASE = "https://coingecko.com"
-KRAKEN_TICKER_URL = "https://kraken.com"
+COINGECKO_BASE = "https://" + "https://coingecko.com"
+KRAKEN_TICKER_URL = "https://" + "https://kraken.com"
+
 NTFY_HOST = "https://" + "ntfy.sh/"
 
 def load_dotenv(filepath=".env"):
